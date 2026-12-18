@@ -13,11 +13,6 @@ A group of nerdy programmers transferred themselves into a data center as neon
 vector avatars to fight off the rogue AI bots that have taken over the
 mainframe.
 
-Built with **Odin** and **SDL2**. All in-game visuals (neon glow, pixel font,
-vector characters, arena) and every sound effect are generated in code; the
-only image asset is the cover art used for the splash screen. SFX only, no
-music.
-
 ## Build & run
 
 Tested with Odin `dev-2026-08` and SDL2.
