@@ -1,10 +1,16 @@
 # AI BASH
 
-![AI BASH cover art](ai-bash-cover.png)
+![AI BASH gameplay screenshot](screenshot.png)
 
-A 4-player, one-screen cooperative neon vector shooter with Classic and Endless
-modes. A group of nerdy programmers transferred themselves into a data center
-as neon vector avatars to fight off the rogue AI bots that have taken over the
+AI BASH is a 4-player, one-screen cooperative neon vector shooter. Grab up to
+three friends on one keyboard and/or controllers, pick a mode, and hold fire:
+shots auto-aim at the nearest bot while you dodge, weave, and clear waves in a
+data-center arena. **Classic** is a 10-wave run ending in the Mainframe Core
+boss; **Endless** keeps escalating with a returning boss and a Pang-style bonus
+round after every tenth wave.
+
+A group of nerdy programmers transferred themselves into a data center as neon
+vector avatars to fight off the rogue AI bots that have taken over the
 mainframe.
 
 Built with **Odin** and **SDL2**. All in-game visuals (neon glow, pixel font,
@@ -178,6 +184,7 @@ build.sh            Linux build helper: release / debug / check / autotest / cle
 build.ps1           Windows build + package helper (bundles SDL2.dll)
 .github/workflows/release.yml  builds release archives; publishes on v* tags
 ai-bash-cover.png   cover art, embedded in the splash screen
+screenshot.png      README gameplay screenshot (1920x1080, captured in-game)
 text/intro.txt      intro slide copy
 tools/clang         gcc forwarding shim for systems without clang
 src/main.odin       entry: window, renderer, logical canvas scale
