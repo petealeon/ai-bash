@@ -6,8 +6,7 @@ import "core:math"
 import sdl "vendor:sdl2"
 
 // Splash screen (embedded cover art) and skippable story intro.
-// The intro text is taken from text/intro.txt; each slide pairs a vector
-// scene with a typewriter text panel.
+// Each slide pairs a vector scene with a typewriter text panel.
 
 COVER_PNG :: #load("../ai-bash-cover.png")
 SPLASH_TIME :: 2.8

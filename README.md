@@ -116,7 +116,7 @@ Modes:
   ...) is a Pang-style bonus round.
 
 The game opens with an embedded cover-art splash screen followed by a
-seven-slide vector intro based on `text/intro.txt`. Slides do not auto-advance:
+seven-slide vector intro. Slides do not auto-advance:
 press any movement or fire control (keyboard or controller) to move to the next
 slide. Press `ESC` or controller Start to skip the intro, and press `I` on the
 title screen to replay it.
@@ -180,7 +180,6 @@ build.ps1           Windows build + package helper (bundles SDL2.dll)
 .github/workflows/release.yml  builds release archives; publishes on v* tags
 ai-bash-cover.png   cover art, embedded in the splash screen
 screenshot.png      README gameplay screenshot (1920x1080, captured in-game)
-text/intro.txt      intro slide copy
 tools/clang         gcc forwarding shim for systems without clang
 src/main.odin       entry: window, renderer, logical canvas scale
 src/game.odin       game state machine, waves, bots, bullets, collisions, run loop
