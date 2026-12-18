@@ -223,10 +223,14 @@ game_init :: proc(game: ^Game) {
 		game.scores_file = "/tmp/ai_bash_autotest_scores.txt"
 	}
 	load_scores(&game.scores, game.scores_file)
-	if game.scores.counts[0] == 0 && game.scores.counts[1] == 0 {
-		seed_default_scores(&game.scores)
-		_ = save_scores(&game.scores, game.scores_file)
+	seeded := false
+	for m in 0 ..< MODE_COUNT {
+		if game.scores.counts[m] == 0 {
+			seed_default_scores(&game.scores, Mode(m))
+			seeded = true
+		}
 	}
+	if seeded do _ = save_scores(&game.scores, game.scores_file)
 	refresh_best(game)
 	when !AUTOTEST {
 		load_cover_art(game)

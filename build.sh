@@ -6,7 +6,8 @@ set -euo pipefail
 #   ./build.sh            release build (-o:speed)
 #   ./build.sh debug      debug build
 #   ./build.sh check      compile-check only
-#   ./build.sh clean      remove the binary
+#   ./build.sh autotest   build the headless smoke test -> ./ai_bash_autotest
+#   ./build.sh clean      remove the binaries
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$ROOT/src"

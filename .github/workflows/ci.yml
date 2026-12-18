@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux check + autotest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang libsdl2-dev
+
+      - name: Set up Odin
+        uses: laytan/setup-odin@v2.12.2
+        with:
+          release: dev-2026-08
+          token: ${{ github.token }}
+
+      - name: Compile check
+        run: ./build.sh check
+
+      - name: Headless autotest
+        run: |
+          ./build.sh autotest
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./ai_bash_autotest
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Odin
+        uses: laytan/setup-odin@v2.12.2
+        with:
+          release: dev-2026-08
+          token: ${{ github.token }}
+
+      - name: Build and package
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSINSTALL=%%i"
+          call "%VSINSTALL%\VC\Auxiliary\Build\vcvars64.bat"
+          pwsh -NoProfile -File build.ps1
+
+      - name: Check package contents
+        shell: pwsh
+        run: |
+          $zip = 'dist/ai_bash-windows-x86_64.zip'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $entries = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $zip)).Entries.FullName
+          foreach ($name in 'ai_bash.exe', 'SDL2.dll', 'README.md', 'LICENSE') {
+            if ($entries -notcontains $name) { throw "Missing $name in $zip" }
+          }
+          Write-Host "Package entries: $($entries -join ', ')"

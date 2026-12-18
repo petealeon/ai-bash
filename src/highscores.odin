@@ -190,11 +190,10 @@ parse_score_line :: proc(line: string) -> (e: ScoreEntry, ok: bool) {
 	return e, true
 }
 
-// seed_default_scores fills an empty board with modest placeholder runs so a
-// fresh install has something to chase. Real runs quickly replace them.
-seed_default_scores :: proc(t: ^ScoreTable) {
-	t^ = ScoreTable{}
-	defaults := [?]string{
+// seed_default_scores fills an empty mode board with modest placeholder runs
+// so a fresh install has something to chase. Real runs quickly replace them.
+seed_default_scores :: proc(t: ^ScoreTable, mode: Mode) {
+	classic_defaults := [?]string{
 		"ACE|2500|4|0|1|0",
 		"BOLT|1800|3|0|2|0",
 		"CORE|1200|3|0|1|0",
@@ -203,6 +202,8 @@ seed_default_scores :: proc(t: ^ScoreTable) {
 		"FLUX|300|1|0|1|0",
 		"GLOW|200|1|0|1|0",
 		"HEX|100|1|0|1|0",
+	}
+	endless_defaults := [?]string{
 		"ACE|3000|4|0|1|1",
 		"BOLT|2200|3|0|2|1",
 		"CORE|1500|3|0|1|1",
@@ -212,16 +213,20 @@ seed_default_scores :: proc(t: ^ScoreTable) {
 		"GLOW|250|1|0|1|1",
 		"HEX|150|1|0|1|1",
 	}
-	for line in defaults {
+	lines: []string
+	switch mode {
+	case .Classic: lines = classic_defaults[:]
+	case .Endless: lines = endless_defaults[:]
+	}
+	m := int(mode)
+	t.counts[m] = 0
+	for line in lines {
 		if e, ok := parse_score_line(line); ok {
-			m := int(e.mode)
-			if t.counts[m] < MAX_SCORES {
-				t.entries[m][t.counts[m]] = e
-				t.counts[m] += 1
-			}
+			t.entries[m][t.counts[m]] = e
+			t.counts[m] += 1
 		}
 	}
-	sort_scores(t)
+	sort_scores_mode(t, mode)
 }
 
 load_scores :: proc(t: ^ScoreTable, path: string) {
