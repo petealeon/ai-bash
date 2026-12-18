@@ -1,0 +1,18 @@
+# Build outputs
+/ai_bash
+/ai_bash_autotest
+dist/
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.pdb
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

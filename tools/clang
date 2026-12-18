@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Odin calls `clang` as its linker driver on Linux. On machines without clang,
+# GCC can link the same object files, so this shim forwards to gcc.
+exec gcc "$@"
