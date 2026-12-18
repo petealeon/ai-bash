@@ -197,12 +197,6 @@ src/autotest.odin   headless gameplay smoke test (-define:AUTOTEST=true)
 src/types.odin      Vec2, Rgba palette, math + formatting helpers
 ```
 
-## Possible next steps
-
-- A generative synth music bed.
-- More bot types (splitter, shield drone) and additional boss variants.
-- A dodge/dash ability and a shared overdrive meter.
-
 ## License
 
 MIT © 2026 Peter Leonard. See [LICENSE](LICENSE).
