@@ -190,6 +190,40 @@ parse_score_line :: proc(line: string) -> (e: ScoreEntry, ok: bool) {
 	return e, true
 }
 
+// seed_default_scores fills an empty board with modest placeholder runs so a
+// fresh install has something to chase. Real runs quickly replace them.
+seed_default_scores :: proc(t: ^ScoreTable) {
+	t^ = ScoreTable{}
+	defaults := [?]string{
+		"ACE|2500|4|0|1|0",
+		"BOLT|1800|3|0|2|0",
+		"CORE|1200|3|0|1|0",
+		"DASH|800|2|0|1|0",
+		"ECHO|500|2|0|2|0",
+		"FLUX|300|1|0|1|0",
+		"GLOW|200|1|0|1|0",
+		"HEX|100|1|0|1|0",
+		"ACE|3000|4|0|1|1",
+		"BOLT|2200|3|0|2|1",
+		"CORE|1500|3|0|1|1",
+		"DASH|1000|2|0|1|1",
+		"ECHO|700|2|0|2|1",
+		"FLUX|450|1|0|1|1",
+		"GLOW|250|1|0|1|1",
+		"HEX|150|1|0|1|1",
+	}
+	for line in defaults {
+		if e, ok := parse_score_line(line); ok {
+			m := int(e.mode)
+			if t.counts[m] < MAX_SCORES {
+				t.entries[m][t.counts[m]] = e
+				t.counts[m] += 1
+			}
+		}
+	}
+	sort_scores(t)
+}
+
 load_scores :: proc(t: ^ScoreTable, path: string) {
 	t^ = ScoreTable{}
 	if path == "" do return
