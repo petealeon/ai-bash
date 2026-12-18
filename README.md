@@ -14,11 +14,11 @@ music.
 
 ## Build & run
 
-Tested on Linux with Odin `dev-2026-08-nightly` and SDL2.
+Tested with Odin `dev-2026-08` and SDL2.
 
-Requirements:
+Requirements (Linux build):
 
-- [Odin](https://odin-lang.org/docs/install/) (`dev-2026-08-nightly` or newer)
+- [Odin](https://odin-lang.org/docs/install/) (`dev-2026-08` or newer)
 - SDL2 development libraries
 - `clang` (or `gcc`; `build.sh` falls back to a small `gcc` shim when `clang`
   is missing)
@@ -50,8 +50,41 @@ Run the autotest without a display or sound card:
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./ai_bash_autotest
 ```
 
-The Odin code is platform-agnostic, but `build.sh` and the instructions above
-target Linux; Windows and macOS builds are not currently packaged.
+The Odin code is platform-agnostic. `build.sh` and the steps above build on
+Linux; `build.ps1` builds and packages on Windows (see below). macOS is not
+currently packaged.
+
+### Windows
+
+Prebuilt Windows downloads are attached to
+[GitHub Releases](https://github.com/petealeon/ai-bash/releases/latest):
+`ai_bash-windows-x86_64.zip` contains `ai_bash.exe`, `SDL2.dll`, `README.md`,
+and `LICENSE` at the root. Unzip it and run `ai_bash.exe` — no separate SDL2
+install is needed.
+
+To build from source on Windows you need Odin (which ships `SDL2.lib` and
+`SDL2.dll` under `vendor\sdl2`) and a Visual Studio C++ build tools
+environment (`link.exe` on `PATH`). From the repository root in PowerShell:
+
+```powershell
+.\build.ps1
+```
+
+The script compiles a release GUI executable with no console window, copies
+`SDL2.dll` next to it from Odin's `vendor\sdl2` folder, and writes
+`dist\ai_bash-windows-x86_64.zip`. It expects `odin.exe` and
+`vendor\sdl2\SDL2.dll` to live in the same Odin directory.
+
+## Releases
+
+Pushing a `v*` tag runs `.github/workflows/release.yml` and publishes a GitHub
+Release with:
+
+- `ai_bash-windows-x86_64.zip` — Windows x64, `SDL2.dll` bundled
+- `ai_bash-linux-x86_64.tar.gz` — Linux x64 (requires SDL2 installed)
+
+The workflow can also be run manually from the Actions tab to produce the
+archives as workflow artifacts. Both builds pin Odin `dev-2026-08`.
 
 ## Controls
 
@@ -141,7 +174,9 @@ skips saving.
 ## Layout
 
 ```
-build.sh            build helper: release / debug / check / autotest / clean
+build.sh            Linux build helper: release / debug / check / autotest / clean
+build.ps1           Windows build + package helper (bundles SDL2.dll)
+.github/workflows/release.yml  builds release archives; publishes on v* tags
 ai-bash-cover.png   cover art, embedded in the splash screen
 text/intro.txt      intro slide copy
 tools/clang         gcc forwarding shim for systems without clang
